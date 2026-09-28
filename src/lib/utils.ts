@@ -30,3 +30,22 @@ export function formatDate(date: string): string {
     timeZone: "UTC",
   })
 }
+
+/**
+ * Format a month-precision date for display, e.g. "January 2023".
+ *
+ * Employment records only record a month ("2023-01"), not a day. Passing one
+ * of those to {@link formatDate} would render "January 1, 2023" — asserting a
+ * start day the data never contained, which reads as a fabricated fact on a
+ * resume timeline. Dropping `day` keeps the output at the precision the source
+ * actually has. The UTC pin still matters for the same reason as above:
+ * `new Date("2023-01")` is UTC midnight, so formatting in a timezone west of
+ * UTC would otherwise slide back into the previous month.
+ */
+export function formatMonthYear(date: string): string {
+  return new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  })
+}
