@@ -6,11 +6,12 @@
 
 ## History
 1. project-manager - Created 13-task implementation plan
-2. coder - Task 1 complete: Next.js 16.3.6 scaffolded, deps installed, Tailwind v4 config, root layout, globals.css, minimal home page. Commit `58ccce9`.
-3. coder - Task 2 complete: Header nav (active link highlighting), Footer (custom SVG social icons - lucide removed brand icons in v1), utils.ts. Commit `149440e`.
-4. coder - Task 3 complete: Button, Card, Badge, SectionHeading, FadeIn components. Found `focus-visible:ring-ring` dead class (no --color-ring in theme), falls back to currentcolor. Commit `8f8fd5f`.
-5. coder - Task 4 complete: `src/types/index.ts` (Project, BlogPost, Experience, Skill), `src/lib/data.ts` (siteConfig, 10 skills, 2 experience entries), `src/lib/mdx.ts` (readMDXFiles, getMDXBySlug), `src/lib/projects.ts` (getAllProjects, getFeaturedProjects, getProjectBySlug), `src/lib/blog.ts` (getAllPosts, getLatestPosts, getPostBySlug), and 4 sample MDX files under `content/projects/` + `content/blog/`. Verified with a throwaway probe route + `next build`, confirming gray-matter interop, date-descending sort, featured filter, `published !== false` filter, and `null` return for unknown slugs; probe then deleted. `npx tsc --noEmit`, `npm run lint`, `npm run build` all clean. Open issue: `readMDXFiles` calls `readdirSync` unguarded, so it throws ENOENT if a content directory is ever missing/renamed — fine today since both dirs are committed. [Status: has-open-issues]
+2. coder - Task 1: Next.js 16.3.6 scaffolded. Commit `58ccce9`.
+3. coder - Task 2: Header nav + Footer with custom SVG icons. Commit `149440e`.
+4. coder - Task 3: Button, Card, Badge, SectionHeading, FadeIn. Commit `8f8fd5f`.
+5. coder - Task 4: Types, data layer, MDX utilities, sample MDX content. Verified with probe route. Commit `f1afc1a`.
+6. coder - Task 5: `src/components/home/{Hero,FeaturedProjects,LatestPosts,SkillsOverview}.tsx` + `page.tsx` assembly. **Fixed a spec bug:** the given `new Date(post.date).toLocaleDateString(...)` rendered blog dates one day early (frontmatter `2024-07-01` → "June 30, 2024") because date-only ISO strings parse as UTC midnight but format in local time — wrong in every TZ west of UTC and a latent hydration mismatch. Added `formatDate()` to `src/lib/utils.ts` (pins `timeZone: "UTC"`, verified across 6 timezones) and used it in `LatestPosts`, plus a `dateTime` attr on `<time>`. **Tasks 6-8 must use `formatDate()` for any frontmatter date** — do not re-inline `toLocaleDateString`. tsc/lint/build clean, `/` prerenders static, verified via dev server with content assertions.
 
 ## Next
 **Target:** @code-reviewer
-**Brief:** Review the Task 4 data layer (`src/types/index.ts`, `src/lib/data.ts`, `src/lib/mdx.ts`, `src/lib/projects.ts`, `src/lib/blog.ts`) and sample MDX content for quality and correctness. In particular weigh the unguarded `readdirSync` in `readMDXFiles` and whether `frontmatter` should be typed/validated rather than cast with `as string`.
+**Brief:** Review Task 5 (`src/components/home/*`, `page.tsx`, `formatDate` in `src/lib/utils.ts`). Confirm the `formatDate` UTC fix is right and check that Tasks 6-8 reuse it. Also weigh two pre-existing nits surfaced here: `FeaturedProjects`/`LatestPosts` have no empty state (an empty `grid`/`space-y-4` still renders a bare heading), and the Home/contact CTAs link to `/projects` and `/contact`, which are nav items with no route yet (404 until their tasks land).
