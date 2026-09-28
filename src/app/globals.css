@@ -13,6 +13,22 @@
   --color-card: hsl(0 0% 100%);
 }
 
+@layer components {
+  /*
+   * A fenced code block renders as <pre><code>, so the inner <code> also picks
+   * up the inline-code chip styling from MDXContent. Strip it back so a block
+   * reads as one surface. This can't be decided per-element in JS because a
+   * fence with no language carries no data attributes to distinguish it from
+   * inline code.
+   */
+  pre code {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --color-border: hsl(217 33% 17%);
