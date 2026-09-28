@@ -5,8 +5,9 @@
 **Status:** in-progress
 
 ## History
-1. project-manager - Created 13-task implementation plan at /home/chris/.local/share/opencode/plans/2026-09-28-portfolio-site.md
+1. project-manager - Created 13-task implementation plan
+2. coder - Task 1 complete: Next.js 16.3.6 scaffolded, deps installed, Tailwind v4 config, root layout, globals.css, minimal home page. Commit `58ccce9`.
 
 ## Next
 **Target:** @coder
-**Brief:** Task 1 - Initialize Next.js project, install deps, set up Tailwind config, globals.css, root layout, and .gitignore
+**Brief:** Task 2 - Create Header (nav with active link highlighting), Footer (social icons), utils.ts with cn() helper, wire into root layout
