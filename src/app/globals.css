@@ -47,3 +47,18 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans);
 }
+
+/*
+ * Pele (mermaid → SVG) picks up these variables from the element containing
+ * the diagram. Referencing the Tailwind theme tokens means the dark-mode
+ * redeclarations above apply automatically, with no re-render.
+ */
+.pele {
+  --pele-fg: var(--color-foreground);
+  --pele-bg: var(--color-background);
+  --pele-muted: var(--color-muted-foreground);
+  --pele-line: var(--color-foreground);
+  --pele-surface: var(--color-muted);
+  --pele-border: var(--color-border);
+  --pele-font: var(--font-sans);
+}

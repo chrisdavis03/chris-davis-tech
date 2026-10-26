@@ -3,6 +3,8 @@ import remarkGfm from "remark-gfm"
 import rehypePrettyCode from "rehype-pretty-code"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import { remarkMermaid } from "@/lib/remark-mermaid"
+import { Diagram } from "./Diagram"
 
 /**
  * A link is external when it leaves the site. `//example.com` is protocol
@@ -138,6 +140,11 @@ const components = {
       {children}
     </td>
   ),
+  /**
+   * Target of the remark-mermaid plugin: ```mermaid fences arrive here as
+   * `<Diagram source="..." />` and render to static SVG on the server.
+   */
+  Diagram,
 }
 
 interface MDXContentProps {
@@ -158,7 +165,7 @@ export async function MDXContent({ source }: MDXContentProps) {
     options: {
       parseFrontmatter: false,
       mdxOptions: {
-        remarkPlugins: [remarkGfm],
+        remarkPlugins: [remarkMermaid, remarkGfm],
         // Nested tuple: the bare `[plugin, options]` form registers the options
         // object as a second plugin, which unified rejects at build time.
         rehypePlugins: [[rehypePrettyCode, { theme: "github-dark" }]],
