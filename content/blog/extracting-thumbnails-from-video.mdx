@@ -1,0 +1,38 @@
+---
+title: "Extracting thumbnails from video with FFmpeg"
+description: ""
+date: "2017-08-21"
+tags: ["ffmpeg", "video-engineering"]
+published: true
+---
+
+I am working to get an automated thumbnail command going. I am still trying to
+figure out what it actually happening with this command but I thought i’d
+document what I have so far.
+
+```
+ffmpeg -ss 10 -i $i -vf "select=gt(scene\,0.3),scale=640:360" -frames:v 10 -vsync vfr -vf fps=fps=1/300 /Users/davisc/Desktop/Thumbnail_Test/thumb%03d.png
+```
+
+- -ss 10 = seek to 10 seconds.
+  - This seek command is present in order to skip over opening titles.
+  - There is a difference between placing the seek command before and after the
+    -i parameter, but I will talk on that later.
+- -i $i = the input file stored in an “i” variable.
+- -vf = video filter
+  - "select=gt(scene\,0.3),scale=640:360" = select frame using the “scene”
+    detect filter, where the frame difference is greater than 30%. Then scale
+    that frame to 640x360.
+- -frames:v 10 = Only output 10 frames “-frames[:stream_specifier] framecount
+  (output,per-stream) Stop writing to the stream after framecount frames. “
+- -vsync vfr = Video sync method, the “vfr” parameter is there to stop this
+  command from outputting duplicate frames. This will dropframes with identical
+  timestamps.
+- -vf fps=fps=1/300 = The fps command will convert the video to specified
+  constant frame rate by duplicating or dropping frames as necessary. Typical
+  values are 25, 30000/1001, 24 etc. However we have set this to an extremely
+  low value. 1/300=.003 frames per second. So going from 23.98 to 1/300 will
+  drop a significant amount of frames. This functions to spread out the
+  thumbnail images across more of the file. So you don’t end up with 10 images
+  from the first 5 minutes. I need to work out the calculation for making sure
+  this spreads out over the whole file without exceeding the end.

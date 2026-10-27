@@ -1,0 +1,13 @@
+---
+title: "Insert timecode into MXF and Quicktime Containers"
+description: ""
+date: "2017-09-26"
+tags: ["ffmpeg", "video-engineering"]
+published: true
+---
+
+```
+ffmpeg -i [input] -timecode 10:00:00:00 -map 0 -c copy [output]
+```
+
+This should rewrap an MXF file only changing the timecode without transcoding.
