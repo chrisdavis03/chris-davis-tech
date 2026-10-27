@@ -1,0 +1,43 @@
+---
+title: "Just Begin: FFmpeg Basic usage"
+description: ""
+date: "2017-08-07"
+tags: ["ffmpeg", "video-engineering"]
+published: true
+---
+
+## Basic Concept
+
+This does not do anything useful at the moment, but this gets us used to the
+basic syntax. We can stop ffmpeg from producing an output file with "-f null -"
+as the output. FFmpeg will still perform all of its operations including
+decoding and encoding, but will simply not produce an output file. This is handy
+when testing and benchmarking. I have used this to run the cropdetect filter
+prior to processing an actual crop.
+
+```
+ffmpeg -i [input file] [output file]
+```
+
+Every invocation follows the same pipeline, whether or not an output file is
+produced:
+
+```mermaid
+flowchart LR
+  A[Input file] --> B[Decode]
+  B --> C[Filters]
+  C --> D[Encode]
+  D --> E[Output file]
+```
+
+## Codecs
+
+To begin doing something useful, we need a few more things.
+
+```
+ffmpeg -i [input file] -c:v [video codec] [codec options] -c:a [audio codec] [codec options] [output file]
+```
+
+Each codec will have a unique set of parameters. So I will not go into detail
+here, but as we get into codecs I will be detailed. ffmpeg -codecs This will
+provide a complete list of codecs that ffmpeg supports.
