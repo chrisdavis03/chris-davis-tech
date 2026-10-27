@@ -1,11 +1,11 @@
 import { Mail } from "lucide-react"
+import { siteConfig } from "@/lib/data"
 import { GithubIcon, LinkedinIcon } from "./social-icons"
 
-// TODO(project-manager): swap these placeholders for the real profile URLs.
 const socialLinks = [
-  { href: "https://github.com", label: "GitHub", Icon: GithubIcon },
-  { href: "https://linkedin.com", label: "LinkedIn", Icon: LinkedinIcon },
-  { href: "mailto:hello@example.com", label: "Email", Icon: Mail },
+  { href: siteConfig.github, label: "GitHub", Icon: GithubIcon },
+  { href: siteConfig.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
+  { href: `mailto:${siteConfig.email}`, label: "Email", Icon: Mail },
 ]
 
 export function Footer() {
