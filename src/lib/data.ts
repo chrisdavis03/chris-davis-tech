@@ -5,9 +5,9 @@ export const siteConfig = {
   title: "Software Engineer",
   description:
     "Software engineer specializing in full-stack development, cloud architecture, and developer tooling.",
-  email: "hello@example.com",
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
+  email: "chrisdavis03@gmail.com",
+  github: "https://github.com/chrisdavis03",
+  linkedin: "https://www.linkedin.com/in/chrisdavis03",
 }
 
 export const skills: Skill[] = [
