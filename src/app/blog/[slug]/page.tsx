@@ -3,8 +3,10 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { FadeIn } from "@/components/animations/FadeIn"
 import { MDXContent } from "@/components/mdx/MDXContent"
+import { TableOfContents } from "@/components/blog/TableOfContents"
 import { getPostBySlug, getAllPosts } from "@/lib/blog"
-import { formatDate } from "@/lib/utils"
+import { getTableOfContents } from "@/lib/toc"
+import { cn, formatDate } from "@/lib/utils"
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
@@ -39,6 +41,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   // `tags` is optional in frontmatter, so default it the same way the list
   // helpers do rather than letting `.map` throw on an undefined value.
   const tags = (frontmatter.tags as string[] | undefined) ?? []
+  const toc = getTableOfContents(content)
 
   return (
     <article>
@@ -72,7 +75,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </FadeIn>
       <div className="mt-8 border-t border-border pt-8">
-        <MDXContent source={content} />
+        {/* The 2-column grid only exists to hold the TOC aside — without it
+            (posts with no h2/h3) the grid would leave an empty 14rem gutter
+            squeezing the prose, so classes stay conditional on toc.length. */}
+        <div
+          className={cn(
+            toc.length > 0 &&
+              "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-10"
+          )}
+        >
+          <MDXContent source={content} />
+          {toc.length > 0 && (
+            // self-start keeps the column content-height; a stretched (default)
+            // grid item would give sticky nothing to stick within.
+            <aside className="hidden self-start lg:sticky lg:top-8 lg:block">
+              <TableOfContents items={toc} />
+            </aside>
+          )}
+        </div>
       </div>
     </article>
   )

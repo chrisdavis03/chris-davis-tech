@@ -1,8 +1,43 @@
 import { compileMDX } from "next-mdx-remote/rsc"
 import remarkGfm from "remark-gfm"
 import rehypePrettyCode from "rehype-pretty-code"
+import type { Root, ElementContent, RootContent } from "hast"
 import Link from "next/link"
-import { cn } from "@/lib/utils"
+import { cn, createSlugger } from "@/lib/utils"
+
+type HastNode = Root | RootContent | ElementContent
+
+function extractText(node: HastNode): string {
+  if (node.type === "text") return node.value
+  if ("children" in node) return node.children.map(extractText).join("")
+  return ""
+}
+
+/**
+ * Stamp an id on every h2/h3 so the TOC can deep-link to it. The slugger is
+ * created inside the transformer (not at module scope) so each compiled
+ * document dedupes from a clean slate, and it walks the tree in document
+ * order — the same order getTableOfContents scans the raw source, so a
+ * repeated heading gets the same -1/-2 suffix on both sides. Note this walks
+ * ALL h2/h3 in the hast tree, including setext or list-nested headings the
+ * line scanner in toc.ts can't see; this side is the source of truth for
+ * ids, and on such posts its dedupe counter runs ahead of the TOC's.
+ */
+function rehypeHeadingIds() {
+  return (tree: Root) => {
+    const slug = createSlugger()
+    const visit = (node: HastNode) => {
+      if (
+        node.type === "element" &&
+        (node.tagName === "h2" || node.tagName === "h3")
+      ) {
+        node.properties.id = slug(extractText(node))
+      }
+      if ("children" in node) node.children.forEach(visit)
+    }
+    visit(tree)
+  }
+}
 
 /**
  * A link is external when it leaves the site. `//example.com` is protocol
@@ -159,9 +194,12 @@ export async function MDXContent({ source }: MDXContentProps) {
       parseFrontmatter: false,
       mdxOptions: {
         remarkPlugins: [remarkGfm],
-        // Nested tuple: the bare `[plugin, options]` form registers the options
-        // object as a second plugin, which unified rejects at build time.
-        rehypePlugins: [[rehypePrettyCode, { theme: "github-dark" }]],
+        // rehypeHeadingIds runs first: it only touches h2/h3, and pretty-code
+        // only touches pre/code, but heading ids must exist before any later
+        // plugin rewrites the tree. Nested tuple: the bare `[plugin, options]`
+        // form registers the options object as a second plugin, which unified
+        // rejects at build time.
+        rehypePlugins: [rehypeHeadingIds, [rehypePrettyCode, { theme: "github-dark" }]],
       },
     },
   })

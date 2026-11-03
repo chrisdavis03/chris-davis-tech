@@ -19,6 +19,12 @@ export interface BlogPost {
   published?: boolean
 }
 
+export interface TocItem {
+  id: string
+  text: string
+  depth: 2 | 3
+}
+
 export interface Experience {
   company: string
   role: string
