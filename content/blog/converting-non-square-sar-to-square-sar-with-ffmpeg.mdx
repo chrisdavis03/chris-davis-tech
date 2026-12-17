@@ -1,0 +1,17 @@
+---
+title: "Converting non-square SAR to square SAR with FFmpeg"
+description: ""
+date: "2017-08-09"
+tags: ["ffmpeg", "video-engineering"]
+published: true
+---
+
+Today I came up with a formula to convert from Non-square pixel to square.
+
+```
+ffmpeg -i [input file] -vf: "scale=(sar*iw):480,setsar=1:1" -c:v prores -profile:v 3 -vendor ap10 -pix_fmt yuv422p10le [output_file_path]
+```
+
+The only issue is that we cannot rely on the source file to have the proper
+sample aspect ratio. For example, this file has a SAR of 40:33, or 1.2121212121.
+720\*1.2121212121 is 873. 873x480 is 1.82 aspect ratio instead of 1.78.

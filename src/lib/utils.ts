@@ -49,3 +49,41 @@ export function formatMonthYear(date: string): string {
     timeZone: "UTC",
   })
 }
+
+/**
+ * Slugify heading text for use as a fragment id, e.g. "Hello, World!" →
+ * "hello-world". Intentionally ASCII-only: the same function backs both TOC
+ * extraction (raw markdown) and heading id assignment (rendered hast), so it
+ * must be deterministic and dependency-free on both paths.
+ */
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "")
+}
+
+/**
+ * Return a slugger that dedupes repeated headings with -1, -2… suffixes in
+ * document order — the same suffix pattern as github-slugger, but without
+ * its unicode handling or special-case collision rules. TOC extraction and
+ * the rehype heading-id plugin each get their own instance but walk the
+ * same document top to bottom, so a duplicated heading lands on the same id
+ * in both.
+ */
+export function createSlugger(): (text: string) => string {
+  const seen = new Map<string, number>()
+  return (text: string) => {
+    const base = slugify(text)
+    const count = seen.get(base)
+    if (count === undefined) {
+      seen.set(base, 0)
+      return base
+    }
+    seen.set(base, count + 1)
+    return `${base}-${count + 1}`
+  }
+}

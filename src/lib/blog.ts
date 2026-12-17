@@ -7,7 +7,9 @@ export function getAllPosts(): BlogPost[] {
     .map(({ slug, frontmatter }) => ({
       slug,
       title: frontmatter.title as string,
-      description: frontmatter.description as string,
+      // Optional in frontmatter; BlogIndex calls .toLowerCase() on this, so
+      // a missing key must not survive as undefined.
+      description: (frontmatter.description as string | undefined) ?? "",
       date: frontmatter.date as string,
       tags: (frontmatter.tags as string[]) || [],
       published: frontmatter.published as boolean | undefined,
