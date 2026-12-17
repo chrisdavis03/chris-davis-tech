@@ -22,6 +22,8 @@
 
 9. alpha - Hero copy change (src/lib/data.ts bio + Hero.tsx max-w-2xl) approved by user; .gitignore .vscode/ change to be included; publisher asked to commit, push, PR and squash-merge to master.
 
+10. publisher - Committed aa7d64e (hero bio + Hero.tsx + handoff), 816ba85 (chore: ignore .vscode/), pushed content/blog-restructure, opened PR #3 (https://github.com/chrisdavis03/chris-davis-tech/pull/3). Initial merge reported CONFLICTING due to master PRs #1/#2 (Pele diagrams, real socials); merged origin/master into the branch (c9a5d52), resolving conflicts in .opencode/handoff.md, src/components/mdx/MDXContent.tsx (kept rehypeHeadingIds + remarkMermaid/Diagram), and src/lib/data.ts (kept approved bio + master real social links). npm run build clean. Squash-merged PR #3 into master as 849a6ae (branch deleted); final handoff status update committed on master. Status: complete
+
 ## Next
-**Target:** @publisher
-**Brief:** Commit hero copy change and .gitignore on content/blog-restructure, push, open PR against master, and squash-merge into master.
+**Target:** (none)
+**Brief:** Workflow complete. Changes published to master via PR #3 (squash commit 849a6ae).
