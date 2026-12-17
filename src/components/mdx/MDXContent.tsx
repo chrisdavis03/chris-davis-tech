@@ -4,6 +4,8 @@ import rehypePrettyCode from "rehype-pretty-code"
 import type { Root, ElementContent, RootContent } from "hast"
 import Link from "next/link"
 import { cn, createSlugger } from "@/lib/utils"
+import { remarkMermaid } from "@/lib/remark-mermaid"
+import { Diagram } from "./Diagram"
 
 type HastNode = Root | RootContent | ElementContent
 
@@ -173,6 +175,11 @@ const components = {
       {children}
     </td>
   ),
+  /**
+   * Target of the remark-mermaid plugin: ```mermaid fences arrive here as
+   * `<Diagram source="..." />` and render to static SVG on the server.
+   */
+  Diagram,
 }
 
 interface MDXContentProps {
@@ -193,7 +200,7 @@ export async function MDXContent({ source }: MDXContentProps) {
     options: {
       parseFrontmatter: false,
       mdxOptions: {
-        remarkPlugins: [remarkGfm],
+        remarkPlugins: [remarkMermaid, remarkGfm],
         // rehypeHeadingIds runs first: it only touches h2/h3, and pretty-code
         // only touches pre/code, but heading ids must exist before any later
         // plugin rewrites the tree. Nested tuple: the bare `[plugin, options]`
