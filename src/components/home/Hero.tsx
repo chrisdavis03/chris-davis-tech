@@ -10,7 +10,7 @@ export function Hero() {
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
           Hi, I&apos;m {siteConfig.name}
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-xl">
+        <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
           {siteConfig.description}
         </p>
         <div className="mt-8 flex gap-4">

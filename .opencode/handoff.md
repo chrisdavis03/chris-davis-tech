@@ -18,6 +18,10 @@
 
 7. publisher - Committed the blog feature changeset locally to content/blog-restructure: 9 feature files (src/components/blog/{BlogCard,BlogIndex,TableOfContents}.tsx, src/lib/toc.ts, src/app/blog/page.tsx, src/app/blog/[slug]/page.tsx, src/components/mdx/MDXContent.tsx, src/lib/blog.ts, src/lib/utils.ts, src/types/index.ts), docs/blog-search-and-toc.md (new), docs/publishing-blog-post.md (extended), and this handoff. Left .vscode/ and docs/plans/ untracked (pre-existing, unrelated). No push and no PR — local commit only, per request. Status: complete
 
+8. coder - Hero copy update. Replaced siteConfig.description in src/lib/data.ts with the new 15+ years Media & Entertainment bio (exact text, em dash and "+" preserved); changed max-w-xl to max-w-2xl on the description paragraph in src/components/home/Hero.tsx. Not committed. npm run build exits 0 (TypeScript and static generation clean). Note: git diff also shows a pre-existing uncommitted change to .gitignore that this task did not touch. Status: needs-review
+
+9. alpha - Hero copy change (src/lib/data.ts bio + Hero.tsx max-w-2xl) approved by user; .gitignore .vscode/ change to be included; publisher asked to commit, push, PR and squash-merge to master.
+
 ## Next
-**Target:** (none)
-**Brief:** Workflow complete. Changes committed locally on content/blog-restructure; push/PR not requested.
+**Target:** @publisher
+**Brief:** Commit hero copy change and .gitignore on content/blog-restructure, push, open PR against master, and squash-merge into master.

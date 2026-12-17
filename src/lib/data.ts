@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Chris Davis",
   title: "Software Engineer",
   description:
-    "Software engineer specializing in full-stack development, cloud architecture, and developer tooling.",
+    "Software engineer with 15+ years of experience in the Media & Entertainment industry driving end-to-end architecture for high-volume video ingest, transcoding, QC, and OTT delivery on AWS. Specializes in aligning infrastructure strategy with business outcomes—cutting millions in annual opex via pipeline redesign and scaling automated QC to 100k+ content minutes/month. Deep hands-on background in distributed orchestration (Temporal, Step Functions, Lambda), infrastructure-as-code (Terraform, Docker), and enterprise media processing (FFmpeg, MediaConvert, Dolby Hybrik).",
   email: "hello@example.com",
   github: "https://github.com",
   linkedin: "https://linkedin.com",
